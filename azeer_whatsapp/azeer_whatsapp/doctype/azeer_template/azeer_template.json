@@ -1,0 +1,130 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{template_id}-{language}",
+ "creation": "2026-09-09 10:30:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "template_id",
+  "language",
+  "status",
+  "category",
+  "column_break_1",
+  "header_type",
+  "azeer_numeric_id",
+  "body",
+  "field_names",
+  "sample_values",
+  "components_json"
+ ],
+ "fields": [
+  {
+   "fieldname": "template_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Template ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "language",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Language",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status"
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "label": "Category",
+   "options": "\nUTILITY\nMARKETING\nAUTHENTICATION"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "header_type",
+   "fieldtype": "Select",
+   "label": "Header Type",
+   "options": "\nTEXT\nDOCUMENT\nIMAGE"
+  },
+  {
+   "fieldname": "azeer_numeric_id",
+   "fieldtype": "Data",
+   "label": "Azeer Numeric ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "body",
+   "fieldtype": "Long Text",
+   "label": "Body"
+  },
+  {
+   "description": "Comma-separated DocType fields mapped to {{1}}, {{2}}, ...",
+   "fieldname": "field_names",
+   "fieldtype": "Small Text",
+   "label": "Field Names"
+  },
+  {
+   "fieldname": "sample_values",
+   "fieldtype": "Small Text",
+   "label": "Sample Values"
+  },
+  {
+   "fieldname": "components_json",
+   "fieldtype": "JSON",
+   "label": "Components JSON"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-09-09 14:00:00",
+ "modified_by": "Administrator",
+ "module": "Azeer WhatsApp",
+ "name": "Azeer Template",
+ "naming_rule": "By \"Naming Options\"",
+ "owner": "Administrator",
+   "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "template_id"
+}

@@ -1,0 +1,220 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"azeer-hdr\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Azeer WhatsApp</b></span>\",\"col\":12}},{\"id\":\"azeer-intro\",\"type\":\"paragraph\",\"data\":{\"text\":\"Send Sales Invoices on WhatsApp through <b>Azeer</b> (Mottasl API). Create templates in the Azeer dashboard, then <b>Sync Templates</b>. Invoice send uses <b>sales_invoice_ar</b> (Arabic, Document header). Status must be <b>approved</b> before sending. The webhook URL is filled automatically in <b>Azeer Settings</b>.\",\"col\":12}},{\"id\":\"azeer-insights\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Insights</b></span>\",\"col\":12}},{\"id\":\"azeer-nc1\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Azeer Messages Sent\",\"col\":4}},{\"id\":\"azeer-nc2\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Azeer Messages Failed\",\"col\":4}},{\"id\":\"azeer-nc3\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Azeer Templates Approved\",\"col\":4}},{\"id\":\"azeer-short-h\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Shortcuts</b></span>\",\"col\":12}},{\"id\":\"azeer-s1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Azeer Settings\",\"col\":3}},{\"id\":\"azeer-s2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Azeer Template\",\"col\":3}},{\"id\":\"azeer-s3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Azeer Message\",\"col\":3}},{\"id\":\"azeer-s4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Azeer Webhook Log\",\"col\":3}},{\"id\":\"azeer-s5\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Invoice\",\"col\":3}},{\"id\":\"azeer-s6\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Setup Guide\",\"col\":3}},{\"id\":\"azeer-s7\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Azeer API Docs\",\"col\":3}},{\"id\":\"azeer-s8\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Privacy Policy\",\"col\":3}},{\"id\":\"azeer-sp\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"azeer-cards-h\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Tools &amp; Docs</b></span>\",\"col\":12}},{\"id\":\"azeer-c1\",\"type\":\"card\",\"data\":{\"card_name\":\"Setup\",\"col\":4}},{\"id\":\"azeer-c2\",\"type\":\"card\",\"data\":{\"card_name\":\"Messages\",\"col\":4}},{\"id\":\"azeer-c3\",\"type\":\"card\",\"data\":{\"card_name\":\"Invoices\",\"col\":4}},{\"id\":\"azeer-c4\",\"type\":\"card\",\"data\":{\"card_name\":\"Documentation\",\"col\":4}}]",
+ "creation": "2026-09-09 14:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "share",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Azeer WhatsApp",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Azeer Settings",
+   "link_count": 0,
+   "link_to": "Azeer Settings",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Azeer Template",
+   "link_count": 0,
+   "link_to": "Azeer Template",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Messages",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Azeer Message",
+   "link_count": 0,
+   "link_to": "Azeer Message",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Azeer Webhook Log",
+   "link_count": 0,
+   "link_to": "Azeer Webhook Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Invoices",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sales Invoice",
+   "link_count": 0,
+   "link_to": "Sales Invoice",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Customer",
+   "link_count": 0,
+   "link_to": "Customer",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Documentation",
+   "link_count": 1,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup Guide",
+   "link_count": 0,
+   "link_to": "azeer-whatsapp-help",
+   "link_type": "Page",
+   "onboard": 1,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-09-09 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Azeer WhatsApp",
+ "name": "Azeer WhatsApp",
+ "number_cards": [
+  {
+   "label": "Azeer Messages Sent",
+   "number_card_name": "Azeer Messages Sent"
+  },
+  {
+   "label": "Azeer Messages Failed",
+   "number_card_name": "Azeer Messages Failed"
+  },
+  {
+   "label": "Azeer Templates Approved",
+   "number_card_name": "Azeer Templates Approved"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Sales User"
+  },
+  {
+   "role": "Accounts User"
+  }
+ ],
+ "sequence_id": 12.0,
+ "shortcuts": [
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Azeer Settings",
+   "link_to": "Azeer Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "format": "{} templates",
+   "label": "Azeer Template",
+   "link_to": "Azeer Template",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "format": "{} messages",
+   "label": "Azeer Message",
+   "link_to": "Azeer Message",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Azeer Webhook Log",
+   "link_to": "Azeer Webhook Log",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Sales Invoice",
+   "link_to": "Sales Invoice",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "label": "Setup Guide",
+   "link_to": "azeer-whatsapp-help",
+   "type": "Page"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Azeer API Docs",
+   "type": "URL",
+   "url": "https://docs.azeer.com/"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Privacy Policy",
+   "type": "URL",
+   "url": "/privacy"
+  }
+ ],
+ "title": "Azeer WhatsApp"
+}

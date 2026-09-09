@@ -1,0 +1,50 @@
+<div class="azeer-help-page" style="max-width: 920px; padding: 0 15px 40px;">
+	<div id="azeer-help-status" class="mb-4"></div>
+
+	<h4>1. Azeer Settings</h4>
+	<p>
+		Desk → <b>Azeer WhatsApp</b> → <b>Azeer Settings</b>.
+		Do not put the API token in git.
+	</p>
+	<table class="table table-bordered">
+		<tbody>
+			<tr><th>Enabled</th><td>checked</td></tr>
+			<tr><th>API Token</th><td>Bearer token from Azeer → Settings → Webhooks &amp; APIs</td></tr>
+			<tr><th>Base URL</th><td><code>https://api.mottasl.ai/v1</code></td></tr>
+			<tr><th>Default Invoice Template</th><td><code>sales_invoice_ar-ar</code> after sync (status must be approved)</td></tr>
+		</tbody>
+	</table>
+	<p>Buttons on Azeer Settings (and on this page):</p>
+	<ol>
+		<li><b>Test Connection</b> — <code>GET /partner/templates</code></li>
+		<li><b>Sync Templates</b> — upsert Azeer Template rows</li>
+		<li><b>Register Webhooks</b> — incoming_msg, outgoing_msg, message_status_changed, template_approved (policy <code>simple</code>)</li>
+	</ol>
+
+	<h4>2. Invoice template (Azeer dashboard, not ERP)</h4>
+	<p>Azeer has no create-template API. Create in the Azeer Templates app:</p>
+	<ul>
+		<li>Name: <code>sales_invoice_ar</code></li>
+		<li>Language: <code>ar</code></li>
+		<li>Category: Utility</li>
+		<li>Header: Document</li>
+		<li>Body: <code>مرحباً {{1}}، مرفق فاتورة رقم {{2}} بتاريخ {{3}} بمبلغ {{4}} ريال.</code></li>
+	</ul>
+	<p>Then in ERP: Azeer Template list → <b>Sync from Azeer</b>. Wait until status is <b>approved</b>.</p>
+	<p>Other templates (for example missed-call follow-ups) are not used for invoices.</p>
+
+	<h4>3. Send from Sales Invoice</h4>
+	<p>Submitted invoices only → <b>إرسال عبر واتساب</b>. Status fields: Queued / Sent / Delivered / Read / Failed.</p>
+	<p>The PDF uses the Sales Invoice default print format (ZATCA Phase 2 if set).</p>
+
+	<h4>4. Webhook</h4>
+	<pre>https://&lt;your-site&gt;/api/method/azeer_whatsapp.api.webhook.webhook</pre>
+	<p>The live URL is shown above from Azeer Settings. Incoming events are stored in <b>Azeer Webhook Log</b> and update <b>Azeer Message</b> status.</p>
+
+	<h4>5. Links</h4>
+	<ul>
+		<li><a href="https://docs.azeer.com/" target="_blank">Azeer API docs</a></li>
+		<li><a href="/privacy" target="_blank">Privacy policy</a> (your site, if published)</li>
+		<li><a href="/app/azeer-whatsapp">Azeer WhatsApp workspace</a></li>
+	</ul>
+</div>
