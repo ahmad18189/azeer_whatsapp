@@ -43,3 +43,14 @@ def normalize_saudi_whatsapp_number(raw: str | None) -> str:
 	if len(digits) == 9 and digits.startswith("5"):
 		return "966" + digits
 	return digits
+
+
+def require_whatsapp_number(raw: str | None) -> str:
+	"""Normalize and require a usable WhatsApp number."""
+	import frappe
+	from frappe import _
+
+	mobile = normalize_saudi_whatsapp_number(raw)
+	if len(mobile) < 11:
+		frappe.throw(_("WhatsApp number is required (05… or 9665…)."))
+	return mobile

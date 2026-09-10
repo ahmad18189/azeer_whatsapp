@@ -8,7 +8,12 @@ import frappe
 from frappe import _
 from frappe.utils import cstr, now_datetime
 
-from azeer_whatsapp.utils import get_public_site_url, normalize_saudi_whatsapp_number
+from azeer_whatsapp.azeer_whatsapp.doctype.azeer_message.azeer_message import dump_body_params
+from azeer_whatsapp.utils import (
+	get_public_site_url,
+	normalize_saudi_whatsapp_number,
+	require_whatsapp_number,
+)
 
 TEMPLATE_ID = "sales_invoice_ar"
 INVOICE_TEMPLATE_IDS = ("sales_invoice_ar", "sales_invoice", "invoice_created")
@@ -52,6 +57,7 @@ def invoice_pdf_url(doc) -> str:
 
 def resolve_invoice_mobile(doc) -> str:
 	candidates = [
+		doc.get("custom_whatsapp_to"),
 		doc.get("contact_mobile"),
 		doc.get("mobile_no"),
 	]
@@ -206,7 +212,7 @@ def get_sales_invoice_preview(name: str) -> dict:
 
 
 @frappe.whitelist()
-def send_sales_invoice(name: str) -> dict:
+def send_sales_invoice(name: str, to: str | None = None) -> dict:
 	doc = frappe.get_doc("Sales Invoice", name)
 	doc.check_permission("read")
 	if doc.docstatus != 1:
@@ -216,14 +222,7 @@ def send_sales_invoice(name: str) -> dict:
 	if not setup["ok"]:
 		frappe.throw("<br>".join(setup["errors"]))
 
-	mobile = resolve_invoice_mobile(doc)
-	if not mobile:
-		frappe.throw(
-			_(
-				"No WhatsApp mobile number on this invoice. "
-				"Set Contact Mobile, Customer Mobile, or a Contact number (05… or 966…)."
-			)
-		)
+	mobile = require_whatsapp_number(to)
 
 	template_name = setup["template"]
 	pdf_url = invoice_pdf_url(doc)
@@ -255,7 +254,7 @@ def send_sales_invoice(name: str) -> dict:
 				"template": template_name,
 				"header_url": pdf_url,
 				"attach": pdf_url,
-				"body_params": body_params,
+				"body_params": dump_body_params(body_params),
 				"reference_doctype": "Sales Invoice",
 				"reference_name": doc.name,
 			}

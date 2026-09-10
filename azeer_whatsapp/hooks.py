@@ -16,6 +16,7 @@ doc_events = {
 
 doctype_js = {
 	"Azeer Settings": "public/js/azeer_settings.js",
+	"Sales Invoice": "public/js/sales_invoice.js",
 }
 
 doctype_list_js = {

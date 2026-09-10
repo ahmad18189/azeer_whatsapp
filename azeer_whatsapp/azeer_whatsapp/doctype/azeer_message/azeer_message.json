@@ -90,12 +90,12 @@
   },
   {
    "fieldname": "attach",
-   "fieldtype": "Data",
+   "fieldtype": "Small Text",
    "label": "Attach URL"
   },
   {
    "fieldname": "header_url",
-   "fieldtype": "Data",
+   "fieldtype": "Small Text",
    "label": "Header URL"
   },
   {
@@ -162,7 +162,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-09-09 10:30:00",
+ "modified": "2026-09-10 15:56:00",
  "modified_by": "Administrator",
  "module": "Azeer WhatsApp",
  "name": "Azeer Message",

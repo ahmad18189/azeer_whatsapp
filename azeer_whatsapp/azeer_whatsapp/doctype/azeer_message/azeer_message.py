@@ -11,7 +11,33 @@ from azeer_whatsapp.api.client import send_message
 from azeer_whatsapp.utils import normalize_saudi_whatsapp_number
 
 
+def dump_body_params(value):
+	if isinstance(value, (list, dict)):
+		return json.dumps(value, ensure_ascii=False)
+	return value
+
+
+def _as_param_list(value):
+	if not value:
+		return []
+	if isinstance(value, str):
+		try:
+			value = json.loads(value)
+		except Exception:
+			return [value]
+	if isinstance(value, dict):
+		value = value.get("values") or value.get("params") or list(value.values())
+	if isinstance(value, list):
+		return value
+	return [value]
+
+
 class AzeerMessage(Document):
+	def __init__(self, *args, **kwargs):
+		if isinstance(kwargs.get("body_params"), list):
+			kwargs["body_params"] = dump_body_params(kwargs["body_params"])
+		super().__init__(*args, **kwargs)
+
 	def before_insert(self):
 		if self.type == "Outgoing":
 			self.send_outgoing()
@@ -28,9 +54,7 @@ class AzeerMessage(Document):
 			header_url = self.header_url or self.attach
 			if header_url and cstr(template.header_type).upper() in ("DOCUMENT", "IMAGE", "VIDEO"):
 				argument["HEADER"] = [header_url]
-			params = self.body_params
-			if isinstance(params, str):
-				params = json.loads(params) if params else []
+			params = _as_param_list(self.body_params)
 			if params:
 				argument["BODY"] = [cstr(v) for v in params]
 			payload["template"] = {
